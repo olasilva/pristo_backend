@@ -23,6 +23,7 @@ try{
 }
 const db=createClient(SUPABASE_URL,SUPABASE_SERVICE_KEY,{auth:{persistSession:false}})
 const app=express()
+app.set('trust proxy',1)
 const allowedOrigins=CORS_ORIGIN?.split(',').map(origin=>origin.trim()).filter(Boolean)
 app.use(helmet(),cors({origin:allowedOrigins?.length?allowedOrigins:true}),express.json({limit:'100kb'}))
 app.use('/api',rateLimit({windowMs:15*60*1000,limit:300}))

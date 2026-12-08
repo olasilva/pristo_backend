@@ -21,6 +21,10 @@ create table if not exists inquiries(
 alter table listings enable row level security;
 alter table inquiries enable row level security;
 
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table public.listings to service_role;
+grant select, insert on table public.inquiries to service_role;
+
 insert into listings(title,category,location,price,specs,image_url,featured)
 select seed.title,seed.category,seed.location,seed.price,seed.specs,seed.image_url,seed.featured
 from (values

@@ -5,7 +5,7 @@
 2. Run `npm install`, copy `.env.example` to `.env`, then set `SUPABASE_URL` and `SUPABASE_SERVICE_KEY` from Supabase Settings > API. Choose a long random `ADMIN_KEY` and set `CORS_ORIGIN` to your frontend URL. Comma-separate multiple allowed frontend origins.
 3. Run `npm start` (API on port 5000). Never expose the service key in the frontend.
 
-The sample listing inserts in `schema.sql` can be run repeatedly without adding duplicate sample listings.
+The SQL grants the backend's `service_role` the table permissions it needs while keeping row-level security enabled. The sample listing inserts in `schema.sql` can be run repeatedly without adding duplicate sample listings.
 
 ## Deploy to Render
 1. Push this project, including `render.yaml`, to a GitHub or GitLab repository.
